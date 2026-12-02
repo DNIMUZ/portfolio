@@ -4,7 +4,7 @@
 [![Stack](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JavaScript-red)](https://github.com/DNIMUZ/portfolio)
 [![Host](https://img.shields.io/badge/host-Cloudflare%20Workers-orange)](https://workers.cloudflare.com/)
 
-A personal portfolio landing page for **Dinie Muzaffar** — Data Developer & Oracle PL/SQL Developer (Maybank Ageas Holding Berhad), based in Kuala Lumpur, Malaysia. This repository behind the live site at [portfolio.diniemuzaffar.workers.dev](https://portfolio.diniemuzaffar.workers.dev).
+A personal portfolio landing page for **Dinie Muzaffar** — Data Developer & Oracle PL/SQL Developer at Etiqa Insurance and Takaful (Maybank Ageas), based in Kuala Lumpur, Malaysia. This repository powers the live site at [portfolio.diniemuzaffar.workers.dev](https://portfolio.diniemuzaffar.workers.dev).
 
 Built with pure **HTML / CSS / JavaScript** — zero build tools, zero dependencies. Designed to be deployed instantly to **Cloudflare Workers** via `wrangler.jsonc` (any static host also works).
 
@@ -12,9 +12,9 @@ Built with pure **HTML / CSS / JavaScript** — zero build tools, zero dependenc
 
 - **Hero** — name, tagline: "I turn data into reliable pipelines, models, dashboards, and insights."
 - **About** — bio, skills, photo
-- **Experience** — career timeline: Maybank Ageas (MAHB), Etiqa internship, UiTM event manager, One Tech technician
+- **Experience** — career timeline: Etiqa Insurance and Takaful (current role + internship), UiTM event manager, One Tech technician
 - **Projects** — F1 race-pace dashboard · LRT Kelana Jaya monitor · Samsung S10+ repair case study · Meko & Lily classifier · Lip-reading FYP · Student enrollment analytics
-- **Education & Certifications** — UiTM B.Sc., UiTM Diploma, APU ACDSP + Google / Microsoft / Coursera certs
+- **Education & Certifications** — UiTM B.Sc., UiTM Diploma, APU ACDSP + Google PM/Data Analytics, IBM data engineering, Kafka, Azure, and other Coursera certs
 - **Contact** — email + social links
 - **Resume** — `resume.html`, an ATS-friendly, printable resume (download as PDF via browser Print). No phone number — LinkedIn & email only.
 - **Cover Letter** — `cover-letter.html`, a form-driven letter that live-updates and prints to PDF.
