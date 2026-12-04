@@ -1469,8 +1469,15 @@ img {
     .email-sidebar {
         display: none;
     }
+    .section-heading {
+        white-space: normal;
+        flex-wrap: wrap;
+    }
+    .section-heading h2 {
+        font-size: clamp(1.35rem, 5.5vw, 1.8rem);
+    }
     .section-heading h2::after {
-        width: 120px;
+        display: none;
     }
 }
 
