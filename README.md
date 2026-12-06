@@ -14,7 +14,7 @@ Built with pure **HTML / CSS / JavaScript** — zero build tools, zero dependenc
 - **About** — bio, skills, photo
 - **Experience** — career timeline: Etiqa Insurance and Takaful (current role + internship), UiTM event manager, One Tech technician
 - **Projects** — F1 race-pace dashboard · LRT Kelana Jaya monitor · Samsung S10+ repair case study · Meko & Lily classifier · Lip-reading FYP · Student enrollment analytics
-- **Education & Certifications** — UiTM B.Sc., UiTM Diploma, APU ACDSP + Google PM/Data Analytics, IBM data engineering, Kafka, Azure, and other Coursera certs
+- **Education & Certifications** — UiTM B.Sc., UiTM Diploma, APU ACDSP + IBM Data Engineering Professional Certificate, Google PM/Data Analytics, Kafka, Azure, and other Coursera certs
 - **Contact** — email + social links
 - **Resume** — `resume.html`, an ATS-friendly, printable resume (download as PDF via browser Print). No phone number — LinkedIn & email only.
 - **Cover Letter** — `cover-letter.html`, a form-driven letter that live-updates and prints to PDF.
