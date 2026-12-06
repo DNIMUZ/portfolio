@@ -95,5 +95,5 @@ Private reference file — excluded from the deployed site via `.assetsignore`.
   6 December 2026 (HTTP 200).
 - Google Project Management shows no issue date on LinkedIn; its six course
   components are dated Nov 2026.
-- `Advanced Data Analytics Professional Certificate` is on the resume as in progress
-  and is not yet listed on LinkedIn.
+- `Advanced Data Analytics Professional Certificate` is not listed on LinkedIn and has
+  been removed from the resume and website while it is in progress.
