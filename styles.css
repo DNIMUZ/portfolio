@@ -13,10 +13,10 @@
     --slate-dark: #95a3c4;
     --green: #64ffda;
     --green-tint: rgba(100, 255, 218, 0.1);
-    /* Warm accent — supporting third colour (amber) */
-    --amber: #f59e0b;
-    --amber-hover: #d97706;
-    --amber-tint: rgba(245, 158, 11, 0.1);
+    /* Warm accent — restrained burnt amber (deeper than pure #F59E0B) */
+    --amber: #d97706;
+    --amber-hover: #c2740a;
+    --amber-tint: rgba(217, 119, 6, 0.12);
     --amber-ink: #0a192f;
     --font-sans: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'IBM Plex Mono', 'SF Mono', 'Fira Code', monospace;
@@ -597,7 +597,7 @@ img {
 
 .hero-greeting {
     font-family: var(--font-mono);
-    color: var(--amber);
+    color: var(--green);
     font-size: 1.1rem;
     margin-bottom: 24px;
 }
@@ -610,14 +610,14 @@ img {
 }
 
 .hero-name .cursor {
-    color: var(--amber);
+    color: var(--green);
     animation: blink 1s step-end infinite;
 }
 
 .hero-name::after {
     content: '';
     display: block;
-    width: 64px;
+    width: 56px;
     height: 2px;
     margin-top: 18px;
     background: var(--amber);
@@ -842,32 +842,14 @@ img {
     transition: all var(--transition);
 }
 
-.exp-tab:hover {
-    color: var(--amber);
-    background: var(--amber-tint);
+.exp-tab:hover:not(.active) {
+    color: var(--green);
+    background: var(--green-tint);
 }
 
 .exp-tab.active {
     color: var(--amber);
     border-bottom-color: var(--amber);
-}
-
-.exp-tab::before {
-    content: '';
-    position: absolute;
-    left: 9px;
-    top: 50%;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--amber);
-    transform: translateY(-50%);
-    opacity: 0;
-    transition: opacity var(--transition);
-}
-
-.exp-tab.active::before {
-    opacity: 1;
 }
 
 .exp-tab:focus-visible {
@@ -956,7 +938,7 @@ img {
 }
 
 .project-group-title.active-group {
-    color: var(--amber);
+    color: var(--green);
 }
 
 /* Featured cards */
@@ -989,7 +971,7 @@ img {
 
 .project-overline {
     font-family: var(--font-mono);
-    color: var(--amber);
+    color: var(--green);
     font-size: 0.8rem;
     margin-bottom: 12px;
 }
@@ -1176,8 +1158,8 @@ img {
 .badge-pill {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--amber);
-    border: 1px solid var(--amber);
+    color: var(--green);
+    border: 1px solid var(--green);
     padding: 3px 8px;
     border-radius: 20px;
     vertical-align: middle;
@@ -1397,16 +1379,6 @@ img {
     color: var(--slate-mid);
     font-weight: 600;
     margin-bottom: 20px;
-}
-
-.contact-lead::after {
-    content: '';
-    display: block;
-    width: 48px;
-    height: 2px;
-    margin: 18px auto 0;
-    border-radius: 2px;
-    background: var(--amber);
 }
 
 .contact-desc {
