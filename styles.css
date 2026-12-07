@@ -13,6 +13,11 @@
     --slate-dark: #95a3c4;
     --green: #64ffda;
     --green-tint: rgba(100, 255, 218, 0.1);
+    /* Warm accent — supporting third colour (amber) */
+    --amber: #f59e0b;
+    --amber-hover: #d97706;
+    --amber-tint: rgba(245, 158, 11, 0.1);
+    --amber-ink: #0a192f;
     --font-sans: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'IBM Plex Mono', 'SF Mono', 'Fira Code', monospace;
     --nav-height: 70px;
@@ -39,6 +44,11 @@
     --slate-dark: #4f5b6b;
     --green: #0f766e;
     --green-tint: rgba(15, 118, 110, 0.08);
+    /* Darker amber keeps text contrast readable on light surfaces */
+    --amber: #b45309;
+    --amber-hover: #92400e;
+    --amber-tint: rgba(180, 83, 9, 0.09);
+    --amber-ink: #ffffff;
     --shadow-color: rgba(0, 0, 0, 0.1);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -239,7 +249,7 @@ body.no-scroll {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--green-tint);
+    background: var(--amber-tint);
     border-radius: var(--border-radius);
     clip-path: inset(0 100% 0 0);
     transition: clip-path var(--duration-base) var(--ease-in-out);
@@ -460,10 +470,40 @@ img {
     margin-right: 4px;
 }
 
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+}
+
 .nav-links a:hover,
-.nav-links a:focus,
-.nav-links a.active {
+.nav-links a:focus {
     color: var(--green);
+}
+
+.nav-links a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.nav-links a.active {
+    color: var(--amber);
+}
+
+.nav-links a.active span {
+    color: var(--amber);
+}
+
+.nav-links a.active::after {
+    transform: scaleX(1);
 }
 
 .nav-cta {
@@ -484,6 +524,12 @@ img {
 
 .theme-toggle:hover {
     color: var(--green);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 4px;
+    border-radius: 2px;
 }
 
 .icon-moon { display: none; }
@@ -511,24 +557,29 @@ img {
     font-size: 0.75rem;
 }
 
+.btn:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+}
+
 .btn-outline:hover,
 .btn-outline:focus {
-    background: var(--green-tint);
+    background: var(--amber-tint);
+    border-color: var(--amber);
+    color: var(--amber);
 }
 
 .btn-solid {
-    background: var(--green);
-    color: var(--navy);
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--amber-ink);
 }
 
-.btn-solid:hover {
-    background: var(--navy);
-    color: var(--green);
-}
-
-[data-theme="light"] .btn-solid:hover {
-    background: var(--green);
-    color: #fff;
+.btn-solid:hover,
+.btn-solid:focus {
+    background: var(--amber-hover);
+    border-color: var(--amber-hover);
+    color: var(--amber-ink);
 }
 
 /* ============================================================
@@ -546,7 +597,7 @@ img {
 
 .hero-greeting {
     font-family: var(--font-mono);
-    color: var(--green);
+    color: var(--amber);
     font-size: 1.1rem;
     margin-bottom: 24px;
 }
@@ -559,8 +610,18 @@ img {
 }
 
 .hero-name .cursor {
-    color: var(--green);
+    color: var(--amber);
     animation: blink 1s step-end infinite;
+}
+
+.hero-name::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 2px;
+    margin-top: 18px;
+    background: var(--amber);
+    border-radius: 2px;
 }
 
 @keyframes blink {
@@ -782,13 +843,36 @@ img {
 }
 
 .exp-tab:hover {
-    color: var(--green);
-    background: var(--green-tint);
+    color: var(--amber);
+    background: var(--amber-tint);
 }
 
 .exp-tab.active {
-    color: var(--green);
-    border-bottom-color: var(--green);
+    color: var(--amber);
+    border-bottom-color: var(--amber);
+}
+
+.exp-tab::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--amber);
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.exp-tab.active::before {
+    opacity: 1;
+}
+
+.exp-tab:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
 }
 
 .exp-panel {
@@ -872,7 +956,7 @@ img {
 }
 
 .project-group-title.active-group {
-    color: var(--green);
+    color: var(--amber);
 }
 
 /* Featured cards */
@@ -905,9 +989,20 @@ img {
 
 .project-overline {
     font-family: var(--font-mono);
-    color: var(--green);
+    color: var(--amber);
     font-size: 0.8rem;
     margin-bottom: 12px;
+}
+
+.project-overline::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    vertical-align: middle;
 }
 
 .project-title {
@@ -922,7 +1017,7 @@ img {
 }
 
 .project-title a:hover {
-    color: var(--green);
+    color: var(--amber);
 }
 
 .project-description {
@@ -971,7 +1066,7 @@ img {
 }
 
 .project-links a:hover {
-    color: var(--green);
+    color: var(--amber);
 }
 
 .project-card.featured.reverse .project-links {
@@ -1018,6 +1113,10 @@ img {
 
 .project-image:hover .project-img-placeholder::after {
     opacity: 1;
+}
+
+.project-card.featured:hover .project-img-placeholder {
+    border-color: var(--amber);
 }
 
 .project-img-placeholder.green {
@@ -1077,8 +1176,8 @@ img {
 .badge-pill {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: var(--green);
-    border: 1px solid var(--green);
+    color: var(--amber);
+    border: 1px solid var(--amber);
     padding: 3px 8px;
     border-radius: 20px;
     vertical-align: middle;
@@ -1101,8 +1200,8 @@ img {
 }
 
 .status-badge.ongoing {
-    color: #ffd166;
-    background: rgba(255, 209, 102, 0.1);
+    color: var(--amber);
+    background: var(--amber-tint);
     animation: badgePulse 2.4s ease-in-out infinite;
 }
 
@@ -1300,6 +1399,16 @@ img {
     margin-bottom: 20px;
 }
 
+.contact-lead::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 2px;
+    margin: 18px auto 0;
+    border-radius: 2px;
+    background: var(--amber);
+}
+
 .contact-desc {
     color: var(--slate);
     margin-bottom: 36px;
@@ -1372,7 +1481,7 @@ img {
 }
 
 .email-sidebar a:hover {
-    color: var(--green);
+    color: var(--amber);
 }
 
 /* ============================================================
